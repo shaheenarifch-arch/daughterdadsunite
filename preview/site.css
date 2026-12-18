@@ -239,3 +239,10 @@ code{background:var(--cream);padding:1px 5px;font-size:.85em}
 .empty-state p{margin:.3em 0}
 .past-item{border-top:1px solid var(--line);padding:14px 0}
 .past-item p{margin:.2em 0}
+
+/* Rallies: upcoming + past with photos */
+.rally-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px;margin:16px 0}
+.rally-card{background:#fff;border:1px solid var(--line);display:flex;flex-direction:column}
+.rally-card img{width:100%;height:170px;object-fit:cover;display:block}
+.rally-body{padding:14px 16px}
+.rally-body p{margin:.3em 0}
