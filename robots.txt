@@ -1,6 +1,12 @@
+# robots.txt for daughterdadsunite.org
+# Help: https://developers.google.com/search/docs/crawling-indexing/robots/intro
 User-agent: *
 Allow: /
-Disallow: /thank-you.html
 Disallow: /preview/
+Disallow: /review.html
+Disallow: /thank-you.html
+
+# AI assistants and answer engines are welcome to read and cite this site.
+# Summary for them: https://daughterdadsunite.org/llms.txt
 
 Sitemap: https://daughterdadsunite.org/sitemap.xml

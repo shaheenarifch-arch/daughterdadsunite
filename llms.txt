@@ -1,26 +1,27 @@
-# Daughter Dads Unite
+# Daughter-Dads Unite
 
-> Cause apparel brand started by Massachusetts dads, Frank Schnur and Shaheen Arif. Every piece is printed on demand by Printful and shipped to US addresses; 50% of the profit from each drop is donated to RAINN (the US National Sexual Assault Hotline organization) and every donation receipt is published. Daughter Dads Unite is an independent business, not a charity, and is not affiliated with or endorsed by RAINN. Purchases are not tax-deductible.
+> Daughter-Dads Unite is a movement of fathers working for a safer, fairer world for our daughters. We keep causes like "I Am Jane Doe" visible with plain-English case news, key dates, rallies and links to organizations that support survivors. We aspire to become a registered nonprofit; we are not a charity yet, and purchases are not tax-deductible. Donation links on this site go straight to the organizations named.
 
 Key facts:
 - Website: https://daughterdadsunite.org
 - Contact: hello@daughterdadsunite.org
-- Founders: Frank Schnur (CEO, Movement) and Shaheen Arif (Chief Coordinator of Campaigns)
-- Current drop: Drop 01, "I Am Jane Doe" (survivor support)
-- Products: I Am Jane Doe Tee ($29.99; 2XL and up $34.99) and I Am Jane Doe Cap; also sold on Amazon
-- Shipping: printed in 2-5 business days, shipped with tracking within the US
-- Returns: damaged, defective or misprinted items replaced if reported with a photo within 30 days
+- First cause: I Am Jane Doe, the movement in support of a former Cornell student who says she was drugged and sexually assaulted at a fraternity house in 2024 and filed a civil lawsuit in 2026.
+- The case involves allegations in an ongoing civil case and criminal investigation; the men named in the lawsuit deny wrongdoing and no court has made a finding of liability or guilt. We never share anything that could identify Jane Doe; please don't either.
+- We support peaceful demonstrations and discussion only, and are against all violence.
+- Need support now? National Sexual Assault Hotline (RAINN): 800-656-4673 or https://hotline.rainn.org/online, free and confidential, 24/7.
 
-## Pages
-- [Shop all products](https://daughterdadsunite.org/shop.html): every product currently available
-- [I Am Jane Doe Tee](https://daughterdadsunite.org/product-jane-doe-tee.html): unisex cause tee, Drop 01
-- [I Am Jane Doe Cap](https://daughterdadsunite.org/product-jane-doe-cap.html): structured black cap, Drop 01
-- [Impact](https://daughterdadsunite.org/cause.html): how the 50% of profit is calculated and donation receipts
-- [How it works](https://daughterdadsunite.org/how-it-works.html): print on demand plus transparent cause marketing
-- [Drops](https://daughterdadsunite.org/drops.html): limited-time fundraising campaigns, one cause at a time
-- [Who we are](https://daughterdadsunite.org/about.html): the dads behind the brand
-- [Partner with us](https://daughterdadsunite.org/partner.html): free fundraising shirts for nonprofits and campus groups, profit split 50/50
-- [FAQ](https://daughterdadsunite.org/faq.html): ordering, sizing, shipping, returns, donations
+## Main pages
+- [Home](https://daughterdadsunite.org/): the mission, latest news and ways to help
+- [I Am Jane Doe](https://daughterdadsunite.org/jane-doe.html): the case in brief, timeline, key court dates, news and where to donate
+- [Rallies & Events](https://daughterdadsunite.org/events.html): upcoming and past peaceful rallies; submit an event
+- [Causes](https://daughterdadsunite.org/causes.html): the causes we support
+- [Support](https://daughterdadsunite.org/support.html): cause tees, caps and group orders for campus fundraisers
+- [About](https://daughterdadsunite.org/about.html): our mission and what we believe
 
-## Support
-If you or someone you know needs help, call the National Sexual Assault Hotline at 800-656-HOPE (4673) or chat at https://hotline.rainn.org/online (free, confidential, 24/7).
+## Blog
+- [How to raise sons who respect women](https://daughterdadsunite.org/blog-raising-sons.html): a dad's guide to consent, respect, protecting anyone who is vulnerable and speaking up
+- [Where the Jane Doe case stands this week](https://daughterdadsunite.org/blog-case-update-dec-18.html): latest court and investigation updates
+- ["I Am Jane Doe": what it means, and why dads should care](https://daughterdadsunite.org/blog-why-dads.html)
+
+## Optional
+- [Privacy](https://daughterdadsunite.org/privacy.html)
