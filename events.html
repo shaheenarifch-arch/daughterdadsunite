@@ -78,5 +78,6 @@
 <script>
 function dduForm(f){var t={newsletter:'Newsletter sign-up',event:'Rally or event submission',group:'Group order request'}[f.getAttribute('data-form')]||'Message from the website';var lines=[];Array.prototype.forEach.call(f.elements,function(el){if(!el.name||el.type==='submit'||el.type==='button')return;if((el.type==='checkbox'||el.type==='radio')&&!el.checked)return;var lab=f.querySelector('label[for="'+el.id+'"]');lines.push((lab?lab.textContent.trim():el.name)+': '+el.value);});var m=f.querySelector('.form-msg');window.location.href='mailto:hello@daughterdadsunite.org?subject='+encodeURIComponent(t)+'&body='+encodeURIComponent(lines.join('\n'));if(m){m.textContent='Your email app should open with this filled in. Press Send to finish. No email app? Write to hello@daughterdadsunite.org.';m.className='form-msg ok';}return false;}
 </script>
+<script type="module" src="/ask-ddu.js"></script>
 </body>
 </html>
