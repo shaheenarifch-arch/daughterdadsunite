@@ -1,0 +1,32 @@
+# Ask DDU: the AI guide for daughterdadsunite.org. Separate from the checkout worker in /worker.
+# Deployed by Cloudflare Workers Builds from this repo (root directory: ask-worker).
+# Help: https://developers.cloudflare.com/workers/ci-cd/builds/
+name = "ddu-ask"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+routes = [{ pattern = "ask.daughterdadsunite.org", custom_domain = true }]
+
+# Re-reads the site's pages on every deploy, so answers follow the live site.
+[build]
+command = "node build-knowledge.mjs"
+
+[vars]
+ALLOWED_ORIGINS = "https://daughterdadsunite.org,https://www.daughterdadsunite.org"
+MODEL = "claude-haiku-5-5"
+# Hard monthly spending cutoff in US dollars. The agent stops calling the AI at this amount.
+MONTHLY_LIMIT_USD = "10"
+# Per-visitor limits. Raised for testing; set to 15 and 40 before going live on every page.
+VISITOR_PER_10_MIN = "60"
+VISITOR_PER_DAY = "150"
+
+[[durable_objects.bindings]]
+name = "METER"
+class_name = "Meter"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Meter"]
+
+# Secret (Cloudflare dashboard > Workers > ddu-ask > Settings > Variables and Secrets, type "Secret"):
+#   ANTHROPIC_API_KEY   Claude API key from https://platform.claude.com/settings/keys
