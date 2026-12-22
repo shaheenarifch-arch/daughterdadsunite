@@ -26,3 +26,10 @@ Check status any time at https://api.daughterdadsunite.org/health
 1. Create it in the Printful API store and note its sync product ID.
 2. Add `"slug":{"sync_product_id":ID}` to `PRODUCTS` in `worker/wrangler.toml`.
 3. Add a matching product page entry in the site (same slug).
+
+## Apparel hidden (since Dec 22, 2026)
+On the owner's request, the I Am Jane Doe apparel (tee, cap, hoodie Amazon cards and the group-order form on
+`support.html`, the "Wear it" card on the home page, the "Wear the cause" and "Group orders" footer links, and the
+"merch profits to RAINN" lines on the Jane Doe and About pages) is hidden until further instructions.
+The full apparel version is saved on the `apparel-backup` branch; to bring it back, revert the pull request
+"Hide the I Am Jane Doe apparel".
