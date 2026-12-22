@@ -80,7 +80,7 @@ async function run(q, general) {
   busy = send.disabled = false;
 }
 const form = el("form", { className: "ask-form" }, el("label", { htmlFor: "ask-q", className: "skip", textContent: "Your question" }), el("div", { className: "ask-row" }, input, send),
-  inline(el("p", { className: "ask-help" }), "AI can make mistakes. Please don't share names or private details. We don't save chats; an AI model run by Cloudflare writes the answers. [Privacy](https://daughterdadsunite.org/privacy.html) · Need a person now? RAINN: [800-656-4673](tel:18006564673)"));
+  inline(el("p", { className: "ask-help" }), "AI can make mistakes. Please don't share names or private details. We don't save chats; Anthropic's Claude writes the answers. [Privacy](https://daughterdadsunite.org/privacy.html) · Need a person now? RAINN: [800-656-4673](tel:18006564673)"));
 form.onsubmit = (e) => { e.preventDefault(); const q = input.value.trim(); if (!q || busy) return; input.value = ""; tips.remove(); run(q); };
 input.onkeydown = (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); } };
 const tips = el("div", { className: "ask-tips" });

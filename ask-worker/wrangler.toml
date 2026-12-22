@@ -13,10 +13,9 @@ command = "node build-knowledge.mjs"
 
 [vars]
 ALLOWED_ORIGINS = "https://daughterdadsunite.org,https://www.daughterdadsunite.org"
-MODEL = "@cf/google/gemma-4-26b-a4b-it"
-# Daily stop, in Cloudflare "Neurons". The free allowance is 10,000 a day for the whole Cloudflare account,
-# so this stays below it. Help: https://developers.cloudflare.com/workers-ai/platform/pricing/
-DAILY_NEURONS = "8000"
+MODEL = "claude-haiku-5-5"
+# Hard monthly spending cutoff in US dollars. The agent stops calling the AI at this amount.
+MONTHLY_LIMIT_USD = "10"
 # Per-visitor limits. Raised for testing; set to 15 and 40 before going live on every page.
 VISITOR_PER_10_MIN = "60"
 VISITOR_PER_DAY = "150"
@@ -29,6 +28,5 @@ class_name = "Meter"
 tag = "v1"
 new_sqlite_classes = ["Meter"]
 
-# Cloudflare Workers AI. No API key needed. Help: https://developers.cloudflare.com/workers-ai/configuration/bindings/
-[ai]
-binding = "AI"
+# Secret (Cloudflare dashboard > Workers > ddu-ask > Settings > Variables and Secrets, type "Secret"):
+#   ANTHROPIC_API_KEY   Claude API key from https://platform.claude.com/settings/keys
