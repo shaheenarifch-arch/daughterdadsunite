@@ -29,6 +29,23 @@ class_name = "Meter"
 tag = "v1"
 new_sqlite_classes = ["Meter"]
 
+# Website forms (src/forms.js): saved here, emailed to the owner, and listed every Monday at 13:00 UTC.
+[[durable_objects.bindings]]
+name = "FORMS"
+class_name = "Forms"
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["Forms"]
+
+# Free to the account's verified addresses. The recipient is the secret ALERT_TO, set in the Cloudflare dashboard.
+# Help: https://developers.cloudflare.com/email-service/configuration/send-bindings/
+[[send_email]]
+name = "EMAIL"
+
+[triggers]
+crons = ["0 13 * * 1"]
+
 # Cloudflare Workers AI. No API key needed. Help: https://developers.cloudflare.com/workers-ai/configuration/bindings/
 [ai]
 binding = "AI"

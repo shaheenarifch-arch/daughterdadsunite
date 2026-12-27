@@ -6,8 +6,10 @@ Website for [daughterdadsunite.org](https://daughterdadsunite.org): premium caus
 The cause site (I Am Jane Doe news, blog, rallies, support, about) is live at the repo root.
 The old store pages (shop, product pages, drops, FAQ, how it works, partner, terms, thank you)
 now redirect to their closest new page, and the old `/preview/` links redirect to the live pages.
-Forms (newsletter, rally submission, group orders) open the visitor's email app addressed to
-hello@daughterdadsunite.org, which Cloudflare Email Routing forwards to the owner's Gmail.
+Forms (newsletter, rally submission, group orders) go to the `ddu-ask` Worker
+(`ask-worker/src/forms.js`), which saves them and emails the owner, plus the digest list every Monday. It needs the
+secret `ALERT_TO` (a verified Email Routing address). There is no automatic confirmation email to visitors: that needs
+[Workers Paid](https://developers.cloudflare.com/email-service/platform/pricing/). Mail to hello@daughterdadsunite.org is forwarded by Cloudflare Email Routing.
 The old store is still saved on the `full-site-backup` branch.
 
 ## How it fits together

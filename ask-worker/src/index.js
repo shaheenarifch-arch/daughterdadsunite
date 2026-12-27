@@ -1,12 +1,15 @@
 // Ask DDU: AI guide for daughterdadsunite.org (Cloudflare Worker)
 //   GET  /health -> { ok, ai_ready, questions_this_month, free_allowance_used_today }
 //   POST /ask    -> { messages:[{role,content}], general? } returns { type:"answer"|"crisis"|"notice", ... }
-// Messages are never stored or logged. Only question counts and AI usage totals are kept.
+//   /forms and /unsubscribe -> website forms, see forms.js
+// Chat messages are never stored or logged. Only question counts and AI usage totals are kept.
 // AI: Cloudflare Workers AI, free daily allowance. https://developers.cloudflare.com/workers-ai/platform/pricing/
 import { DurableObject } from "cloudflare:workers";
 import { crisisKind, CRISIS } from "../../ask-crisis.js";
 import { PAGES, LINKS } from "./knowledge.js";
 import { buildIndex, findPages, pageList } from "./search.js";
+import { submitForm, unsubscribe, weeklyEmail } from "./forms.js";
+export { Forms } from "./forms.js";
 
 const SITE = "https://daughterdadsunite.org";
 const MAX_OUT = 700, MAX_CHARS = 800, MAX_TURNS = 7, MAX_PAGE_TEXT = 14000;
@@ -114,17 +117,20 @@ async function ask(req, env, h) {
 }
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const url = new URL(req.url), origin = req.headers.get("Origin") || "", ok = origins(env).includes(origin);
     const h = { Vary: "Origin", ...(ok && { "Access-Control-Allow-Origin": origin, "Access-Control-Allow-Methods": "GET,POST,OPTIONS", "Access-Control-Allow-Headers": "Content-Type" }) };
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: h });
     if (url.pathname === "/health" && req.method === "GET") {
       const t = await env.METER.get(env.METER.idFromName("main")).totals();
-      return json({ ok: true, ai_ready: !!env.AI, questions_this_month: t.questions, free_allowance_used_today: `${Math.round(t.neurons)} of ${num(env.DAILY_NEURONS, 8000)}` }, 200, h);
+      return json({ ok: true, ai_ready: !!env.AI, form_emails_ready: !!(env.EMAIL && env.ALERT_TO), questions_this_month: t.questions, free_allowance_used_today: `${Math.round(t.neurons)} of ${num(env.DAILY_NEURONS, 8000)}` }, 200, h);
     }
     if (url.pathname === "/ask" && req.method === "POST") return ok ? ask(req, env, h) : notice("Not allowed from this address.", h, 403);
+    if (url.pathname === "/forms" && req.method === "POST") return ok ? submitForm(req, env, ctx, (d, status) => json(d, status, h)) : json({ ok: false, message: "Not allowed from this address." }, 403, h);
+    if (url.pathname === "/unsubscribe" && (req.method === "GET" || req.method === "POST")) return unsubscribe(req, env, url);
     return json({ error: "Not found" }, 404, h);
   },
+  async scheduled(event, env) { await weeklyEmail(env); },
 };
 
 // Keeps one usage total and question count per day. Days follow UTC, like the free allowance. Visitor limits live in memory only.
