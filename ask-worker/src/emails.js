@@ -2,7 +2,7 @@
 // Tables and inline styles are deliberate: many email apps ignore modern CSS.
 // Preview both: node ask-worker/tests/emails.test.mjs (writes ask-worker/preview/*.html)
 const SITE = "https://daughterdadsunite.org", ASK = "https://ask.daughterdadsunite.org";
-const PHOTO = "https://images.unsplash.com/photo-1542948843-bf19f4f535cf?auto=format&fit=crop&w=1200&h=640&q=70";
+const PHOTO = "https://images.unsplash.com/photo-1542948843-bf19f4f535cf?auto=format&fit=crop&w=1200&q=70";
 const SERIF = "'Cormorant Garamond',Georgia,'Times New Roman',serif", SANS = "Inter,-apple-system,'Segoe UI',Roboto,Arial,sans-serif";
 const GUIDES = [
   ["How to talk to your daughter about consent at every age", "/blog-talk-to-daughter-about-consent.html"],
