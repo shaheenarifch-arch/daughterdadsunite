@@ -8,8 +8,9 @@ The old store pages (shop, product pages, drops, FAQ, how it works, partner, ter
 now redirect to their closest new page, and the old `/preview/` links redirect to the live pages.
 Forms (newsletter, rally submission, group orders) go to the `ddu-ask` Worker
 (`ask-worker/src/forms.js`), which saves them and emails the owner, plus the digest list every Monday. It needs the
-secret `ALERT_TO` (a verified Email Routing address). There is no automatic confirmation email to visitors: that needs
-[Workers Paid](https://developers.cloudflare.com/email-service/platform/pricing/). Mail to hello@daughterdadsunite.org is forwarded by Cloudflare Email Routing.
+secret `ALERT_TO` (a verified Email Routing address). Digest subscribers can also get a confirm email and then a welcome email
+(`ask-worker/src/emails.js`). Both stay off until `POSTAL_ADDRESS` is set in `ask-worker/wrangler.toml`, and need
+[Workers Paid](https://developers.cloudflare.com/email-service/platform/pricing/) with the domain onboarded for Email Sending. Mail to hello@daughterdadsunite.org is forwarded by Cloudflare Email Routing.
 The old store is still saved on the `full-site-backup` branch.
 
 ## How it fits together

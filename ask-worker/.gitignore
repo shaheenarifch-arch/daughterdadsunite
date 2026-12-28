@@ -1,3 +1,4 @@
 src/knowledge.js
 node_modules/
 .wrangler/
+preview/
