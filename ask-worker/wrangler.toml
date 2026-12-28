@@ -23,7 +23,7 @@ VISITOR_PER_DAY = "40"
 # Switch for the confirm and welcome emails (src/emails.js). Empty = off. Setting the mailing address shown in the
 # email footer turns them on. First onboard daughterdadsunite.org in Cloudflare > Compute > Email Service > Email Sending.
 # Help: https://developers.cloudflare.com/email-service/get-started/send-emails/
-POSTAL_ADDRESS = ""
+POSTAL_ADDRESS = "5 Constitution Ct, Hopkinton, MA 01748"
 
 [[durable_objects.bindings]]
 name = "METER"
