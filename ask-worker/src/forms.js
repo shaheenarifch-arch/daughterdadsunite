@@ -5,7 +5,8 @@
 // Entries are saved first, then emailed to the owner. Anything not yet emailed goes in the Monday email with the digest list.
 // Email to the owner's own verified address is free: https://developers.cloudflare.com/email-service/platform/pricing/
 // Needs the secret ALERT_TO (that address) in Cloudflare > Workers > ddu-ask > Settings > Variables and Secrets.
-// Confirm and welcome emails (emails.js) switch on when POSTAL_ADDRESS is set in wrangler.toml. Until then sign-ups join the list at once.
+// Confirm and welcome emails (emails.js) switch on when POSTAL_ADDRESS is set in wrangler.toml. Until then sign-ups join the list at once,
+// except the owner's own address (name+anything@ works too), which gets the new emails with a placeholder address, for testing.
 // They need Workers Paid and the domain onboarded: https://developers.cloudflare.com/email-service/get-started/send-emails/
 import { DurableObject } from "cloudflare:workers";
 import { confirmEmail, welcomeEmail } from "./emails.js";
@@ -35,6 +36,8 @@ export function readForm(body) {
   return { type, email, fields: type === "newsletter" ? { email } : { ...fields, email } };
 }
 
+const isOwner = (env, email) => !!env.ALERT_TO && email.replace(/\+[^@]*(?=@)/, "") === env.ALERT_TO.trim().toLowerCase();
+const addressFor = (env, email) => env.POSTAL_ADDRESS || (isOwner(env, email) ? "[Postal address goes here]" : "");
 const store = (env) => env.FORMS.get(env.FORMS.idFromName("main"));
 const describe = (r) => Object.entries(JSON.parse(r.fields)).map(([k, v]) => `${k}: ${v}`).join("\n");
 
@@ -59,11 +62,11 @@ export async function submitForm(req, env, ctx, reply) {
   if (form.error) return reply({ ok: false, message: form.error }, 400);
   const ok = { ok: true, message: TYPES[form.type].done };
   if (body.website) return reply(ok); // hidden box that only bots fill in
-  const confirming = form.type === "newsletter" && !!(env.POSTAL_ADDRESS && env.EMAIL);
+  const confirming = form.type === "newsletter" && !!(env.EMAIL && addressFor(env, form.email));
   const saved = await store(env).save(form, req.headers.get("CF-Connecting-IP") || "unknown", confirming);
   if (saved.busy) return reply({ ok: false, message: "We can't take more entries right now. " + HELP }, 429);
   if (confirming) {
-    if (saved.token && !(await mail(env, form.email, confirmEmail(saved.token, env.POSTAL_ADDRESS)))) {
+    if (saved.token && !(await mail(env, form.email, confirmEmail(saved.token, addressFor(env, form.email))))) {
       await store(env).allowRetry(saved.token);
       return reply({ ok: false, message: "We couldn't send your confirmation email. Please try again later. " + HELP }, 502);
     }
@@ -87,7 +90,7 @@ export async function confirm(req, env, ctx, url) {
   const r = await store(env).confirm(t);
   if (!r) return page(bad);
   if (r.row) ctx.waitUntil(Promise.all([
-    mail(env, r.email, welcomeEmail(t, env.POSTAL_ADDRESS || "")),
+    mail(env, r.email, welcomeEmail(t, addressFor(env, r.email))),
     send(env, TYPES.newsletter.title, describe(r.row), r.email).then((ok) => ok && store(env).markSent([r.row.id])),
   ]));
   return page("Thank you. You're signed up for the weekly Jane Doe digest.");
