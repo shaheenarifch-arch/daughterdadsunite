@@ -2,7 +2,7 @@
 //   POST /forms              -> { type:"newsletter"|"event"|"group", fields:{...}, website:"" } returns { ok, message }
 //   GET/POST /confirm?t=     -> a page with a button that confirms a digest sign-up, then sends the welcome email
 //   GET/POST /unsubscribe?t= -> a page with a button that takes one address off the digest list
-// Entries are saved first, then emailed to the owner. Anything not yet emailed goes in the Monday email with the digest list.
+// Entries are saved first, then emailed to the owner. Anything not yet emailed goes in a Monday email. The Monday digest draft is in digest.js.
 // Email to the owner's own verified address is free: https://developers.cloudflare.com/email-service/platform/pricing/
 // Needs the secret ALERT_TO (that address) in Cloudflare > Workers > ddu-ask > Settings > Variables and Secrets.
 // Confirm and welcome emails (emails.js) switch on when POSTAL_ADDRESS is set in wrangler.toml. Until then sign-ups join the list at once,
@@ -10,6 +10,8 @@
 // They need Workers Paid and the domain onboarded: https://developers.cloudflare.com/email-service/get-started/send-emails/
 import { DurableObject } from "cloudflare:workers";
 import { confirmEmail, welcomeEmail } from "./emails.js";
+import { draftDigest, digestPage } from "./digest.js";
+import { DATA } from "./digest-data.js";
 
 const FROM = { email: "forms@daughterdadsunite.org", name: "Daughter-Dads Unite website" };
 const TEAM = { email: "hello@daughterdadsunite.org", name: "Daughter-Dads Unite" };
@@ -103,22 +105,24 @@ export async function unsubscribe(req, env, url) {
   return page((await store(env).leave(t)) ? "You're unsubscribed. You won't get the weekly digest any more." : bad);
 }
 
-// Monday email: the current digest list, plus any entry whose own email didn't go out.
+// Monday: any entry whose own email didn't go out, then the digest draft for the owner to approve.
 export async function weeklyEmail(env) {
-  const { list, unsent } = await store(env).weekly();
-  if (!list.length && !unsent.length) return;
-  const text = (unsent.length ? "NOT EMAILED BEFORE\n\n" + unsent.map((r) => `${TYPES[r.type].title} (${r.at})\n${describe(r)}`).join("\n\n") + "\n\n" : "")
-    + `DIGEST LIST: ${list.length}\nWhen you send the digest, give each person their own unsubscribe link and never put everyone in To or Cc.\n\n`
-    + list.map((r) => `${r.email}\nhttps://ask.daughterdadsunite.org/unsubscribe?t=${r.token}`).join("\n\n");
-  if (await send(env, `Weekly digest list: ${list.length}`, text)) await store(env).markSent(unsent.map((r) => r.id));
+  const { unsent } = await store(env).weekly();
+  if (unsent.length && await send(env, "Website entries not emailed before", unsent.map((r) => `${TYPES[r.type].title} (${r.at})\n${describe(r)}`).join("\n\n"))) await store(env).markSent(unsent.map((r) => r.id));
+  if (await store(env).activeCount()) await draftDigest(env, store(env), DATA);
 }
+export const digest = (req, env, url) => digestPage(req, env, url, store(env), DATA);
 
 export class Forms extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
     this.seen = new Map(); // visitor limits live in memory only
     ctx.storage.sql.exec(`CREATE TABLE IF NOT EXISTS subscriber (email TEXT PRIMARY KEY, token TEXT NOT NULL UNIQUE, active INTEGER NOT NULL, at TEXT NOT NULL);
-      CREATE TABLE IF NOT EXISTS entry (id INTEGER PRIMARY KEY, type TEXT NOT NULL, fields TEXT NOT NULL, at TEXT NOT NULL, sent INTEGER NOT NULL DEFAULT 0)`);
+      CREATE TABLE IF NOT EXISTS entry (id INTEGER PRIMARY KEY, type TEXT NOT NULL, fields TEXT NOT NULL, at TEXT NOT NULL, sent INTEGER NOT NULL DEFAULT 0);
+      CREATE TABLE IF NOT EXISTS digest (token TEXT PRIMARY KEY, subject TEXT NOT NULL, html TEXT NOT NULL, text TEXT NOT NULL, keys TEXT NOT NULL, at INTEGER NOT NULL, status TEXT NOT NULL, busy INTEGER NOT NULL DEFAULT 0, broadcast TEXT);
+      CREATE TABLE IF NOT EXISTS digest_seen (key TEXT PRIMARY KEY);
+      CREATE TABLE IF NOT EXISTS resend_contact (email TEXT PRIMARY KEY, pushed INTEGER NOT NULL);
+      CREATE TABLE IF NOT EXISTS setting (name TEXT PRIMARY KEY, value TEXT NOT NULL)`);
   }
   // subscriber.active: 1 = on the list, 0 = unsubscribed, 2 = waiting for the person to confirm
   save({ type, email, fields }, visitor, confirming) {
@@ -155,6 +159,38 @@ export class Forms extends DurableObject {
   weekly() {
     const sql = this.ctx.storage.sql;
     sql.exec("DELETE FROM subscriber WHERE active = 2 AND at < ?", new Date(Date.now() - 30 * 864e5).toISOString()); // never confirmed
-    return { list: sql.exec("SELECT email, token FROM subscriber WHERE active = 1 ORDER BY at").toArray(), unsent: sql.exec("SELECT * FROM entry WHERE sent = 0 ORDER BY id LIMIT 200").toArray() };
+    return { unsent: sql.exec("SELECT * FROM entry WHERE sent = 0 ORDER BY id LIMIT 200").toArray() };
   }
+
+  // ---- Weekly digest (digest.js) ----
+  rows(q, ...v) { return this.ctx.storage.sql.exec(q, ...v).toArray(); }
+  activeCount() { return this.rows("SELECT COUNT(*) AS n FROM subscriber WHERE active = 1")[0].n; }
+  seenKeys() { return this.rows("SELECT key FROM digest_seen").map((r) => r.key); }
+  // One open draft at a time. An unchanged draft keeps its link; a changed one replaces it (unless that one is mid-send).
+  saveDraft({ subject, html, text }, keys) {
+    const old = this.rows("SELECT * FROM digest WHERE status = 'draft' ORDER BY at DESC LIMIT 1")[0];
+    if (old && old.html === html) return old;
+    this.rows("DELETE FROM digest WHERE status = 'draft' AND broadcast IS NULL AND busy < ?", Date.now() - 6e5);
+    return this.rows("INSERT INTO digest (token, subject, html, text, keys, at, status) VALUES (?, ?, ?, ?, ?, ?, 'draft') RETURNING *", crypto.randomUUID(), subject, html, text, JSON.stringify(keys), Date.now())[0];
+  }
+  getDraft(token) { return this.rows("SELECT * FROM digest WHERE token = ?", token)[0] || null; }
+  allowDraft() {
+    const day = new Date().toISOString().slice(0, 10), [d, n] = (this.getSetting("drafts") || "").split(" "), used = d === day ? +n : 0;
+    if (used >= 3) return false;
+    this.setSetting("drafts", `${day} ${used + 1}`);
+    return true;
+  }
+  claim(token) { return this.rows("UPDATE digest SET busy = ? WHERE token = ? AND status = 'draft' AND busy < ? RETURNING *", Date.now(), token, Date.now() - 6e5)[0] || null; }
+  release(token) { this.rows("UPDATE digest SET busy = 0 WHERE token = ?", token); }
+  setBroadcast(token, id) { this.rows("UPDATE digest SET broadcast = ? WHERE token = ?", id, token); }
+  finish(token) {
+    const d = this.rows("UPDATE digest SET status = 'sent', busy = 0 WHERE token = ? RETURNING keys", token)[0];
+    for (const k of JSON.parse(d.keys)) this.rows("INSERT OR IGNORE INTO digest_seen VALUES (?)", k);
+  }
+  getSetting(name) { return this.rows("SELECT value FROM setting WHERE name = ?", name)[0]?.value || ""; }
+  setSetting(name, value) { this.rows("INSERT INTO setting VALUES (?, ?) ON CONFLICT(name) DO UPDATE SET value = excluded.value", name, value); }
+  // Everyone who confirmed or left, with what Resend was last told (1 = subscribed, 0 = unsubscribed, null = nothing).
+  contacts() { return this.rows("SELECT s.email, s.active, r.pushed FROM subscriber s LEFT JOIN resend_contact r ON r.email = s.email WHERE s.active = 1 OR r.pushed IS NOT NULL"); }
+  setPushed(email, pushed) { this.rows("INSERT INTO resend_contact VALUES (?, ?) ON CONFLICT(email) DO UPDATE SET pushed = excluded.pushed", email, pushed); }
+  leftAtResend(email) { this.rows("UPDATE subscriber SET active = 0 WHERE email = ?", email); this.setPushed(email, 0); }
 }

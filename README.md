@@ -7,10 +7,13 @@ The cause site (I Am Jane Doe news, blog, rallies, support, about) is live at th
 The old store pages (shop, product pages, drops, FAQ, how it works, partner, terms, thank you)
 now redirect to their closest new page, and the old `/preview/` links redirect to the live pages.
 Forms (newsletter, rally submission, group orders) go to the `ddu-ask` Worker
-(`ask-worker/src/forms.js`), which saves them and emails the owner, plus the digest list every Monday. It needs the
+(`ask-worker/src/forms.js`), which saves them and emails the owner. It needs the
 secret `ALERT_TO` (a verified Email Routing address). Digest subscribers can also get a confirm email and then a welcome email
 (`ask-worker/src/emails.js`). Both are on while `POSTAL_ADDRESS` is set in `ask-worker/wrangler.toml` (empty = off), and need
 [Workers Paid](https://developers.cloudflare.com/email-service/platform/pricing/) with the domain onboarded for Email Sending. Mail to hello@daughterdadsunite.org is forwarded by Cloudflare Email Routing.
+**Weekly digest** (`ask-worker/src/digest.js`): every Monday the owner gets a draft built only from `jane-doe.html`, `events.html` and
+`blog.html` (page patterns: `ask-worker/build-digest.mjs`). It goes to subscribers only after the owner presses Send. Get a draft any
+time at https://ask.daughterdadsunite.org/digest/new. Sending uses [Resend](https://resend.com/docs) and needs the secret `RESEND_API_KEY`.
 The old store is still saved on the `full-site-backup` branch.
 
 ## How it fits together

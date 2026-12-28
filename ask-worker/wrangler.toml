@@ -9,7 +9,7 @@ routes = [{ pattern = "ask.daughterdadsunite.org", custom_domain = true }]
 
 # Re-reads the site's pages on every deploy, so answers follow the live site.
 [build]
-command = "node build-knowledge.mjs"
+command = "node build-knowledge.mjs && node build-digest.mjs"
 
 [vars]
 ALLOWED_ORIGINS = "https://daughterdadsunite.org,https://www.daughterdadsunite.org"
@@ -33,7 +33,8 @@ class_name = "Meter"
 tag = "v1"
 new_sqlite_classes = ["Meter"]
 
-# Website forms (src/forms.js): saved here, emailed to the owner, and listed every Monday at 13:00 UTC.
+# Website forms (src/forms.js): saved here, emailed to the owner, and the weekly digest draft (src/digest.js) goes to the owner every Monday at 13:00 UTC.
+# The digest is sent to subscribers through Resend: add the secret RESEND_API_KEY in the dashboard. Help: https://resend.com/api-keys
 [[durable_objects.bindings]]
 name = "FORMS"
 class_name = "Forms"

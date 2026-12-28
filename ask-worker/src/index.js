@@ -2,13 +2,14 @@
 //   GET  /health -> { ok, ai_ready, questions_this_month, free_allowance_used_today }
 //   POST /ask    -> { messages:[{role,content}], general? } returns { type:"answer"|"crisis"|"notice", ... }
 //   /forms, /confirm and /unsubscribe -> website forms, see forms.js
+//   /digest and /digest/new -> weekly digest approval, see digest.js
 // Chat messages are never stored or logged. Only question counts and AI usage totals are kept.
 // AI: Cloudflare Workers AI, free daily allowance. https://developers.cloudflare.com/workers-ai/platform/pricing/
 import { DurableObject } from "cloudflare:workers";
 import { crisisKind, CRISIS } from "../../ask-crisis.js";
 import { PAGES, LINKS } from "./knowledge.js";
 import { buildIndex, findPages, pageList } from "./search.js";
-import { submitForm, confirm, unsubscribe, weeklyEmail } from "./forms.js";
+import { submitForm, confirm, digest, unsubscribe, weeklyEmail } from "./forms.js";
 export { Forms } from "./forms.js";
 
 const SITE = "https://daughterdadsunite.org";
@@ -123,10 +124,11 @@ export default {
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: h });
     if (url.pathname === "/health" && req.method === "GET") {
       const t = await env.METER.get(env.METER.idFromName("main")).totals();
-      return json({ ok: true, ai_ready: !!env.AI, form_emails_ready: !!(env.EMAIL && env.ALERT_TO), welcome_emails_on: !!(env.EMAIL && env.POSTAL_ADDRESS), questions_this_month: t.questions, free_allowance_used_today: `${Math.round(t.neurons)} of ${num(env.DAILY_NEURONS, 8000)}` }, 200, h);
+      return json({ ok: true, ai_ready: !!env.AI, form_emails_ready: !!(env.EMAIL && env.ALERT_TO), welcome_emails_on: !!(env.EMAIL && env.POSTAL_ADDRESS), digest_sending_ready: !!(env.RESEND_API_KEY && env.POSTAL_ADDRESS), questions_this_month: t.questions, free_allowance_used_today: `${Math.round(t.neurons)} of ${num(env.DAILY_NEURONS, 8000)}` }, 200, h);
     }
     if (url.pathname === "/ask" && req.method === "POST") return ok ? ask(req, env, h) : notice("Not allowed from this address.", h, 403);
     if (url.pathname === "/forms" && req.method === "POST") return ok ? submitForm(req, env, ctx, (d, status) => json(d, status, h)) : json({ ok: false, message: "Not allowed from this address." }, 403, h);
+    if ((url.pathname === "/digest" || url.pathname === "/digest/new") && (req.method === "GET" || req.method === "POST")) return digest(req, env, url);
     if (url.pathname === "/confirm" && (req.method === "GET" || req.method === "POST")) return confirm(req, env, ctx, url);
     if (url.pathname === "/unsubscribe" && (req.method === "GET" || req.method === "POST")) return unsubscribe(req, env, url);
     return json({ error: "Not found" }, 404, h);
