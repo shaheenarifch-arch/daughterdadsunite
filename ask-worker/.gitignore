@@ -1,4 +1,5 @@
 src/knowledge.js
+src/digest-data.js
 node_modules/
 .wrangler/
 preview/

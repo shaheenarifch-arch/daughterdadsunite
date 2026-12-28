@@ -1,21 +1,21 @@
 // Emails to digest subscribers: "confirm your sign-up", then the welcome email once they confirm.
 // Tables and inline styles are deliberate: many email apps ignore modern CSS.
 // Preview both: node ask-worker/tests/emails.test.mjs (writes ask-worker/preview/*.html)
-const SITE = "https://daughterdadsunite.org", ASK = "https://ask.daughterdadsunite.org";
+export const SITE = "https://daughterdadsunite.org", ASK = "https://ask.daughterdadsunite.org";
 const PHOTO = "https://images.unsplash.com/photo-1542948843-bf19f4f535cf?auto=format&fit=crop&crop=focalpoint&fp-x=0.5&fp-y=0.57&w=1200&h=900&q=70";
-const SERIF = "'Cormorant Garamond',Georgia,'Times New Roman',serif", SANS = "Inter,-apple-system,'Segoe UI',Roboto,Arial,sans-serif";
+export const SERIF = "'Cormorant Garamond',Georgia,'Times New Roman',serif", SANS = "Inter,-apple-system,'Segoe UI',Roboto,Arial,sans-serif";
 const GUIDES = [
   ["How to talk to your daughter about consent at every age", "/blog-talk-to-daughter-about-consent.html"],
   ["12 warning signs of dating abuse every dad should know", "/dating-abuse-warning-signs-dads-guide/"],
   ["A dad's campus safety checklist before drop-off", "/blog-college-campus-safety-checklist.html"],
 ];
 
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-const para = (t) => `<p style="margin:0 0 18px;font:400 17px/1.65 ${SANS};color:#2a2630">${t}</p>`;
-const title = (t) => `<h1 style="margin:0 0 18px;font:600 36px/1.15 ${SERIF};color:#121014">${t}</h1>`;
-const button = (t, u) => `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:8px 0 26px"><tr><td bgcolor="#5b2a86" style="border-radius:4px"><a href="${u}" style="display:inline-block;padding:15px 30px;font:600 16px/1.2 ${SANS};color:#ffffff;text-decoration:none">${t}</a></td></tr></table>`;
+export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+export const para = (t) => `<p style="margin:0 0 18px;font:400 17px/1.65 ${SANS};color:#2a2630">${t}</p>`;
+export const title = (t) => `<h1 style="margin:0 0 18px;font:600 36px/1.15 ${SERIF};color:#121014">${t}</h1>`;
+export const button = (t, u) => `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:8px 0 26px"><tr><td bgcolor="#5b2a86" style="border-radius:4px"><a href="${u}" style="display:inline-block;padding:15px 30px;font:600 16px/1.2 ${SANS};color:#ffffff;text-decoration:none">${t}</a></td></tr></table>`;
 
-function layout({ subject, preheader, photo, body, footer }) {
+export function layout({ subject, preheader, photo, body, footer }) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>${esc(subject)}</title><style>@media(max-width:620px){.pad{padding-left:24px!important;padding-right:24px!important}h1{font-size:31px!important}}</style></head>
 <body style="margin:0;padding:0;background:#f7f3ee">
 <div style="display:none;max-height:0;overflow:hidden">${esc(preheader)}</div>
