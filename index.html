@@ -23,6 +23,28 @@
 <meta property="article:published_time" content="2026-11-26">
 <meta property="article:modified_time" content="2026-12-26">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://daughterdadsunite.org/#webpage", "url": "https://daughterdadsunite.org/", "name": "Daughter-Dads Unite | Dads standing up for our daughters", "datePublished": "2026-11-26", "dateModified": "2026-12-26"}</script>
+<style>
+.home-hero{display:grid;grid-template-columns:1.2fr 1fr;background:var(--cream)}
+.home-hero .txt{padding:64px 48px 64px 24px;margin-left:max(0px,calc((100vw - 1200px)/2));align-self:center;max-width:680px}
+.home-hero h1{font-size:clamp(2.4rem,4.2vw,3.9rem);margin:.25em 0 .35em}
+.home-hero .txt p:not(.eyebrow){font-size:1.13rem;color:var(--ink2);margin:0}
+.home-hero .pic{position:relative;min-height:520px}.home-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%}
+.home-hero .second{font-weight:600;align-self:center}
+.dads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.dad{display:flex;flex-direction:column;border:1px solid var(--line);background:#fff;text-decoration:none;color:inherit;text-align:left;font:inherit;padding:0;cursor:pointer;transition:border-color .2s}
+.dad:hover,.dad:focus-visible{border-color:var(--plum)}.dad:hover h3{color:var(--plum)}
+.dad img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.dad div{padding:18px 20px 22px;display:block}.dad p{margin:.35em 0 0;color:var(--ink2)}
+.dad.ask{background:var(--plum);border-color:var(--plum);justify-content:flex-end}.dad.ask h3,.dad.ask:hover h3,.dad.ask p{color:#fff}.dad.ask h3{font-size:1.9rem}
+.more{text-align:center;margin:28px 0 0}
+.case{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:start}
+.case .news-item:first-of-type{border-top:0;padding-top:0}.case .first h3{font-size:1.8rem}
+.case .timeline li{grid-template-columns:120px 1fr}
+.loc{font-size:.8rem;color:var(--muted);padding:8px 16px 0;margin:0}
+@media(max-width:1000px){.dads{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:850px){.home-hero{grid-template-columns:1fr}.home-hero .pic{order:-1;min-height:300px}.home-hero .txt{padding:36px 24px 48px}.case{grid-template-columns:minmax(0,1fr);gap:36px}}
+@media(max-width:560px){.dads{grid-template-columns:minmax(0,1fr)}.dad.ask{min-height:180px}.case .timeline li{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -34,35 +56,52 @@
   </div>
 </header>
 <main id="main">
-<section class="hero">
-  <img src="https://images.unsplash.com/photo-1554200991-de2527940354?auto=format&fit=crop&w=1200&q=70" srcset="https://images.unsplash.com/photo-1554200991-de2527940354?auto=format&fit=crop&w=480&q=70 480w, https://images.unsplash.com/photo-1554200991-de2527940354?auto=format&fit=crop&w=800&q=70 800w, https://images.unsplash.com/photo-1554200991-de2527940354?auto=format&fit=crop&w=1200&q=70 1200w, https://images.unsplash.com/photo-1554200991-de2527940354?auto=format&fit=crop&w=1800&q=70 1800w" sizes="(max-width:899px) 100vw, 56vw" width="1200" height="800" alt="A father carrying his young daughter on his shoulders outdoors" class="hero-img" fetchpriority="high" decoding="async">
-  <div class="hero-text">
-    <p class="eyebrow">A movement of daughter-dads</p>
+<section class="home-hero">
+  <div class="txt">
+    <p class="eyebrow dark">A movement of daughter-dads</p>
     <h1>The world our daughters inherit is ours to change.</h1>
     <p>Daughter-Dads Unite brings fathers together to stand up for women's safety, dignity and justice, and to make the causes that matter to our daughters impossible to ignore.</p>
-    <div class="cta-row"><a class="btn" href="jane-doe.html">Follow I Am Jane Doe</a><a class="btn outline" href="#join">Join the digest</a></div>
+    <div class="cta-row"><a class="btn" href="#join">Join the dads</a><a class="second" href="jane-doe.html">Follow I Am Jane Doe</a></div>
   </div>
+  <div class="pic"><img src="https://images.unsplash.com/photo-1756982784733-8ff02806a949?auto=format&amp;fit=crop&amp;crop=faces&amp;w=1200&amp;h=800&amp;q=70" srcset="https://images.unsplash.com/photo-1756982784733-8ff02806a949?auto=format&amp;fit=crop&amp;crop=faces&amp;w=480&amp;h=320&amp;q=70 480w, https://images.unsplash.com/photo-1756982784733-8ff02806a949?auto=format&amp;fit=crop&amp;crop=faces&amp;w=800&amp;h=533&amp;q=70 800w, https://images.unsplash.com/photo-1756982784733-8ff02806a949?auto=format&amp;fit=crop&amp;crop=faces&amp;w=1200&amp;h=800&amp;q=70 1200w" sizes="(max-width:850px) 100vw, 50vw" width="1200" height="800" alt="A smiling father sitting on the grass with his two laughing daughters on his lap" decoding="async" fetchpriority="high"></div>
 </section>
-<section class="wrap section">
+<section class="wrap section" id="for-dads">
+  <div class="section-head"><p class="eyebrow dark">For dads</p><h2>Start here</h2><p class="lead">Free guides to help you prepare, talk and listen.</p></div>
+  <div class="dads">
+    <a class="dad" href="blog-college-campus-safety-checklist.html"><img src="https://images.unsplash.com/photo-1760111085279-6c4b6d831acc?auto=format&amp;fit=crop&amp;crop=faces&amp;w=800&amp;h=533&amp;q=70" srcset="https://images.unsplash.com/photo-1760111085279-6c4b6d831acc?auto=format&amp;fit=crop&amp;crop=faces&amp;w=480&amp;h=320&amp;q=70 480w, https://images.unsplash.com/photo-1760111085279-6c4b6d831acc?auto=format&amp;fit=crop&amp;crop=faces&amp;w=800&amp;h=533&amp;q=70 800w, https://images.unsplash.com/photo-1760111085279-6c4b6d831acc?auto=format&amp;fit=crop&amp;crop=faces&amp;w=800&amp;h=533&amp;q=70 800w" sizes="(max-width:560px) 100vw, (max-width:1000px) 50vw, 25vw" width="800" height="533" alt="Students walking through a university campus archway" decoding="async" loading="lazy"><div><h3>Before drop-off</h3><p>A campus safety checklist to go through together.</p></div></a>
+    <a class="dad" href="blog-talk-to-daughter-about-consent.html"><img src="https://images.unsplash.com/photo-1711449846568-d55652c07a9e?auto=format&amp;fit=crop&amp;crop=faces&amp;w=800&amp;h=533&amp;q=70" srcset="https://images.unsplash.com/photo-1711449846568-d55652c07a9e?auto=format&amp;fit=crop&amp;crop=faces&amp;w=480&amp;h=320&amp;q=70 480w, https://images.unsplash.com/photo-1711449846568-d55652c07a9e?auto=format&amp;fit=crop&amp;crop=faces&amp;w=800&amp;h=533&amp;q=70 800w, https://images.unsplash.com/photo-1711449846568-d55652c07a9e?auto=format&amp;fit=crop&amp;crop=faces&amp;w=800&amp;h=533&amp;q=70 800w" sizes="(max-width:560px) 100vw, (max-width:1000px) 50vw, 25vw" width="800" height="533" alt="A father sitting at a table with his young daughter" decoding="async" loading="lazy"><div><h3>Talk with your daughter</h3><p>How to talk about consent at every age.</p></div></a>
+    <a class="dad" href="dating-abuse-warning-signs-dads-guide/"><img src="https://images.unsplash.com/photo-1666885181184-dc564c517268?auto=format&amp;fit=crop&amp;crop=faces&amp;w=800&amp;h=533&amp;q=70" srcset="https://images.unsplash.com/photo-1666885181184-dc564c517268?auto=format&amp;fit=crop&amp;crop=faces&amp;w=480&amp;h=320&amp;q=70 480w, https://images.unsplash.com/photo-1666885181184-dc564c517268?auto=format&amp;fit=crop&amp;crop=faces&amp;w=800&amp;h=533&amp;q=70 800w, https://images.unsplash.com/photo-1666885181184-dc564c517268?auto=format&amp;fit=crop&amp;crop=faces&amp;w=800&amp;h=533&amp;q=70 800w" sizes="(max-width:560px) 100vw, (max-width:1000px) 50vw, 25vw" width="800" height="533" alt="An older man listening closely to a younger woman outdoors" decoding="async" loading="lazy"><div><h3>Spot the warning signs</h3><p>Is her relationship healthy? A guide for dads.</p></div></a>
+    <button class="dad ask" type="button" id="ask-card"><div><h3>Ask DDU</h3><p>Have a question? Our AI guide answers from the pages on this site.</p></div></button>
+  </div>
+  <p class="more">Raising sons too? <a href="blog-raising-sons.html">Read our guide for dads of sons</a>, or <a href="blog.html">see all guides</a>.</p>
+</section>
+<section class="band-cream" id="jane-doe"><div class="wrap section">
   <div class="section-head"><p class="eyebrow dark">Our first cause</p><h2>I Am Jane Doe</h2><p class="lead">A former Cornell student was drugged and sexually assaulted at a fraternity house in 2024. Her lawsuit, and the way the case was first handled, set off rallies across the country under one line: <em>I am Jane Doe.</em> We keep the story visible until there are answers.</p></div>
-  <div class="feature">
-    <img src="https://images.unsplash.com/photo-1488942446680-85dd7de440ef?auto=format&fit=crop&w=900&q=70" srcset="https://images.unsplash.com/photo-1488942446680-85dd7de440ef?auto=format&fit=crop&w=480&q=70 480w, https://images.unsplash.com/photo-1488942446680-85dd7de440ef?auto=format&fit=crop&w=900&q=70 900w" sizes="(max-width:850px) 100vw, 50vw" width="900" height="600" loading="lazy" decoding="async" alt="A crowd of people holding placards at a rally">
+  <div class="case">
     <div>
       <h3>Latest</h3>
-      <article class="news-item"><p class="news-date">Dec 17, 2026</p><h3>Two defendants ask the court to drop them from Jane Doe's lawsuit</h3><p>Lawyers for two defendants filed separate motions to dismiss. One argues the complaint lumps every defendant together without saying what his client did; the other argues the suit was filed too late. All seven deny wrongdoing.</p><p class="news-src">Read the reporting: <a href="https://abcnews.com/US/cornell-fraternity-brother-accused-jane-doe-seeks-dismissal/story?id=139013680" target="_blank" rel="noopener">ABC News</a> &middot; <a href="https://thenationaldesk.com/news/americas-news-now/second-cornell-student-asks-judge-to-dismiss-gang-rape-allegations-citing-only-drug-use" target="_blank" rel="noopener">The National Desk</a></p></article>
+      <article class="news-item first"><p class="news-date">Dec 17, 2026</p><h3>Two defendants ask the court to drop them from Jane Doe's lawsuit</h3><p>Lawyers for two defendants filed separate motions to dismiss. One argues the complaint lumps every defendant together without saying what his client did; the other argues the suit was filed too late. All seven deny wrongdoing.</p><p class="news-src">Read the reporting: <a href="https://abcnews.com/US/cornell-fraternity-brother-accused-jane-doe-seeks-dismissal/story?id=139013680" target="_blank" rel="noopener">ABC News</a> &middot; <a href="https://thenationaldesk.com/news/americas-news-now/second-cornell-student-asks-judge-to-dismiss-gang-rape-allegations-citing-only-drug-use" target="_blank" rel="noopener">The National Desk</a></p></article>
 <article class="news-item"><p class="news-date">Nov 11, 2026</p><h3>Judge sets dismissal hearings for February and March</h3><p>The court scheduled a February 10 hearing on one defendant's motion to dismiss and a late-March hearing on the Chi Phi fraternity's motion.</p><p class="news-src">Read the reporting: <a href="https://cnycentral.com/news/local/judge-schedules-dismissal-hearings-in-jane-doe-lawsuit-against-cornell-and-chi-phi" target="_blank" rel="noopener">CNY Central</a></p></article>
 <article class="news-item"><p class="news-date">Nov 4, 2026</p><h3>Former federal sex-crimes prosecutor named to lead the criminal investigation</h3><p>New York Attorney General Letitia James, acting as special prosecutor, named former federal prosecutor Jacqueline Kelly, a Cornell graduate, to gather evidence and decide whether charges are warranted.</p><p class="news-src">Read the reporting: <a href="https://abc7ny.com/story/cornell-alumna-named-lead-criminal-probe-jane-does-rape-claim/20015237" target="_blank" rel="noopener">ABC7 New York</a> &middot; <a href="https://www.amny.com/news/letitia-james-outside-counsel-cornell-rape-case/" target="_blank" rel="noopener">amNY</a></p></article>
-      <p><a class="btn dark" href="jane-doe.html">Full case page &amp; key dates</a></p>
+    </div>
+    <div>
+      <h3>Key dates</h3>
+      <ol class="timeline">
+        <li><b>Feb 10, 2027</b><span>Court hearing on one defendant's motion to dismiss the lawsuit.</span></li>
+        <li><b>Late March 2027</b><span>Court hearing on the Chi Phi fraternity's motion to dismiss. Exact day to be confirmed.</span></li>
+        <li><b>Ongoing</b><span>Criminal investigation led by the Attorney General's office. No charges have been filed.</span></li>
+      </ol>
+      <p style="margin-top:28px"><a class="btn dark" href="jane-doe.html">Full case page</a></p>
       <p class="form-help">More updates: <a href="https://bostondaily.us/section/i-am-jane-doe?utm_source=daughterdadsunite&amp;utm_medium=sister_site&amp;utm_campaign=jane_doe_updates" target="_blank" rel="noopener">Boston Daily's I Am Jane Doe page</a>.</p>
     </div>
   </div>
-</section>
-<section class="band-cream" id="rallies"><div class="wrap section">
+</div></section>
+<section id="rallies"><div class="wrap section">
   <div class="section-head"><p class="eyebrow dark">Show up</p><h2>Rallies</h2></div>
   <h3>Upcoming Rallies</h3>
-  <div class="empty-state"><p><b>To be announced.</b> No upcoming rallies have been announced yet as of December 18, 2026. We check every week and post new events here, Massachusetts first.</p><p>Know of one? <a href="events.html#submit">Tell us about it</a>.</p></div>
+  <div class="empty-state"><p><b>To be announced.</b> No upcoming rallies are listed right now. We post new events here, Massachusetts first.</p><p>Know of one? <a href="events.html#submit">Tell us about it</a>.</p></div>
   <h3 class="mt">Past Rallies</h3>
-  <div class="rally-grid"><article class="rally-card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/DeWitt_Mall_Ithaca_NY.jpg?width=960" width="960" height="640" loading="lazy" decoding="async" alt="Downtown Ithaca, New York"><div class="rally-body"><p class="news-date">Oct 13, 2026 &middot; Ithaca, NY</p><p>Rally at the Ithaca Commons in support of Jane Doe.</p><p class="news-src">See the rally: <a href="https://www.goodmorningamerica.com/news/story/cornell-alumna-named-lead-criminal-probe-jane-rape-137845831" target="_blank" rel="noopener">ABC News coverage</a></p></div></article><article class="rally-card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Boston_Common_(7208155154).jpg?width=960" width="960" height="640" loading="lazy" decoding="async" alt="Boston Common, Boston, Massachusetts"><div class="rally-body"><p class="news-date">Oct 8, 2026 &middot; Boston, MA &amp; nationwide</p><p>“I Am Jane Doe” national day of action in more than a dozen cities, including Boston.</p><p class="news-src">See the rally: <a href="https://hyperallergic.com/cornell-7-case-sparks-fury-and-protests-in-solidarity-with-jane-doe/" target="_blank" rel="noopener">Hyperallergic coverage</a></p></div></article><article class="rally-card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Phillips_Hall,_Cornell_University.jpg?width=960" width="960" height="640" loading="lazy" decoding="async" alt="Cornell University campus, Ithaca"><div class="rally-body"><p class="news-date">Oct 5, 2026 &middot; Cornell University, Ithaca, NY</p><p>Thousands of students, faculty and neighbors rally on campus.</p><p class="news-src">See the rally: <a href="https://bdnews24.com/world/americas/cfvwya0050" target="_blank" rel="noopener">bdnews24 coverage</a></p></div></article><article class="rally-card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rittenhouse_Square_-_autumn_-_IMG_6570.JPG?width=960" width="960" height="640" loading="lazy" decoding="async" alt="Rittenhouse Square, Philadelphia"><div class="rally-body"><p class="news-date">Oct 3, 2026 &middot; Philadelphia, PA</p><p>Rally in Rittenhouse Square.</p><p class="news-src">See the rally: <a href="https://www.inquirer.com/news/philadelphia/cornell-university-rape-investigation-center-city-rittenhouse-protest-jane-doe-20261003.html" target="_blank" rel="noopener">The Philadelphia Inquirer coverage</a></p></div></article></div>
+  <div class="rally-grid"><article class="rally-card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/DeWitt_Mall_Ithaca_NY.jpg?width=960" width="960" height="640" loading="lazy" decoding="async" alt="Downtown Ithaca, New York"><p class="loc">Location photo: Downtown Ithaca</p><div class="rally-body"><p class="news-date">Oct 13, 2026 &middot; Ithaca, NY</p><p>Rally at the Ithaca Commons in support of Jane Doe.</p><p class="news-src">See the rally: <a href="https://www.goodmorningamerica.com/news/story/cornell-alumna-named-lead-criminal-probe-jane-rape-137845831" target="_blank" rel="noopener">ABC News coverage</a></p></div></article><article class="rally-card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Boston_Common_(7208155154).jpg?width=960" width="960" height="640" loading="lazy" decoding="async" alt="Boston Common, Boston, Massachusetts"><p class="loc">Location photo: Boston Common</p><div class="rally-body"><p class="news-date">Oct 8, 2026 &middot; Boston, MA &amp; nationwide</p><p>“I Am Jane Doe” national day of action in more than a dozen cities, including Boston.</p><p class="news-src">See the rally: <a href="https://hyperallergic.com/cornell-7-case-sparks-fury-and-protests-in-solidarity-with-jane-doe/" target="_blank" rel="noopener">Hyperallergic coverage</a></p></div></article><article class="rally-card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Phillips_Hall,_Cornell_University.jpg?width=960" width="960" height="640" loading="lazy" decoding="async" alt="Cornell University campus, Ithaca"><p class="loc">Location photo: Cornell campus</p><div class="rally-body"><p class="news-date">Oct 5, 2026 &middot; Cornell University, Ithaca, NY</p><p>Thousands of students, faculty and neighbors rally on campus.</p><p class="news-src">See the rally: <a href="https://bdnews24.com/world/americas/cfvwya0050" target="_blank" rel="noopener">bdnews24 coverage</a></p></div></article><article class="rally-card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rittenhouse_Square_-_autumn_-_IMG_6570.JPG?width=960" width="960" height="640" loading="lazy" decoding="async" alt="Rittenhouse Square, Philadelphia"><p class="loc">Location photo: Rittenhouse Square</p><div class="rally-body"><p class="news-date">Oct 3, 2026 &middot; Philadelphia, PA</p><p>Rally in Rittenhouse Square.</p><p class="news-src">See the rally: <a href="https://www.inquirer.com/news/philadelphia/cornell-university-rape-investigation-center-city-rittenhouse-protest-jane-doe-20261003.html" target="_blank" rel="noopener">The Philadelphia Inquirer coverage</a></p></div></article></div>
   <p class="form-help">Photos show where each rally took place, not the rallies themselves; follow the coverage links for photos of the events. Location photos from Wikimedia Commons (CC licences): <a href="https://commons.wikimedia.org/wiki/File:DeWitt_Mall_Ithaca_NY.jpg" target="_blank" rel="noopener">Downtown Ithaca</a>, <a href="https://commons.wikimedia.org/wiki/File:Boston_Common_(7208155154).jpg" target="_blank" rel="noopener">Boston Common</a>, <a href="https://commons.wikimedia.org/wiki/File:Phillips_Hall,_Cornell_University.jpg" target="_blank" rel="noopener">Cornell University campus</a>, <a href="https://commons.wikimedia.org/wiki/File:Rittenhouse_Square_-_autumn_-_IMG_6570.JPG" target="_blank" rel="noopener">Rittenhouse Square</a>. Have photos from a rally you organized or attended? <a href="events.html#submit">Send them to us</a>.</p>
   <p><a class="btn dark" href="events.html">All rallies &amp; events</a></p>
 </div></section>
@@ -113,5 +152,8 @@
 function dduForm(f){var m=f.querySelector('.form-msg'),b=f.querySelector('button[type=submit]'),d={};function say(t,ok){m.textContent=t;m.className='form-msg '+(ok?'ok':'bad');b.disabled=false;}Array.prototype.forEach.call(f.elements,function(el){if(!el.name||((el.type==='checkbox'||el.type==='radio')&&!el.checked))return;d[el.name]=el.value;});var w=d.leave_blank||'';delete d.leave_blank;b.disabled=true;m.className='form-msg';m.textContent='Sending\u2026';fetch('https://ask.daughterdadsunite.org/forms',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:f.getAttribute('data-form'),fields:d,website:w})}).then(function(r){return r.json();}).then(function(r){say(r.message,r.ok);if(r.ok)f.reset();}).catch(function(){say('Sorry, that didn\u2019t go through. Please try again, or email hello@daughterdadsunite.org.');});return false;}
 </script>
 <script type="module" src="/ask-ddu.js"></script>
+<script>
+document.getElementById('ask-card').addEventListener('click',function(){var b=document.querySelector('.ask-open');if(b)b.click();});
+</script>
 </body>
 </html>
